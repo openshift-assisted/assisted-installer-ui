@@ -33,11 +33,7 @@ import UploadSSH from '../../../common/components/clusterConfiguration/UploadSSH
 import { useTranslation } from '../../../common/hooks/use-translation-wrapper';
 import DiscoveryImageTypeDropdown, { discoveryImageTypes } from './DiscoveryImageTypeDropdown';
 import CertificateFields from '../../../common/components/clusterConfiguration/CertificateFields';
-import {
-  httpProxyValidationSchema,
-  noProxyValidationSchema,
-  sshPublicKeyValidationSchema,
-} from '../../../common';
+import { getProxyFieldsValidationSchema, sshPublicKeyValidationSchema } from '../../../common';
 
 export interface OcmImageCreateParams {
   /**
@@ -59,9 +55,7 @@ const validationSchema = (t: TFunction) =>
   Yup.lazy((values: OcmDiscoveryImageFormValues) =>
     Yup.object<OcmDiscoveryImageFormValues>().shape({
       sshPublicKey: sshPublicKeyValidationSchema(t),
-      httpProxy: httpProxyValidationSchema({ values, pairValueName: 'httpsProxy', t }),
-      httpsProxy: httpProxyValidationSchema({ values, pairValueName: 'httpProxy', t }), // share the schema, httpS is currently not supported
-      noProxy: noProxyValidationSchema(t),
+      ...getProxyFieldsValidationSchema(values, t),
     }),
   );
 
