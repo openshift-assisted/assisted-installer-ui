@@ -72,7 +72,7 @@ export const getProxyFieldsValidationSchema = (values: { enableProxy: boolean },
     pairValueName: 'httpsProxy',
     t,
   }),
-  httpsProxy: httpsProxyValidationSchema({
+  httpsProxy: httpProxyValidationSchema({
     values,
     pairValueName: 'httpProxy',
     t,

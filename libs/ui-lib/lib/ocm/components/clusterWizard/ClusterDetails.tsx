@@ -9,12 +9,7 @@ import {
   UISettingsValues,
 } from '../../../common';
 import { usePullSecret } from '../../hooks';
-import {
-  getApiErrorMessage,
-  handleApiError,
-  InfraEnvsAPI,
-  isUnknownServerError,
-} from '../../../common/api';
+import { getApiErrorMessage, handleApiError, isUnknownServerError } from '../../../common/api';
 import { setServerUpdateError, updateCluster } from '../../store/slices/current-cluster/slice';
 import { useClusterWizardContext } from './ClusterWizardContext';
 import { canNextClusterDetails, ClusterWizardFlowStateNew } from './wizardTransition';
@@ -65,15 +60,6 @@ const ClusterDetails = ({ cluster, infraEnv }: ClusterDetailsProps) => {
           params,
         );
 
-        if (isSingleClusterFeatureEnabled) {
-          const proxyValues = {
-            httpProxy: params.httpProxy,
-            httpsProxy: params.httpsProxy,
-            noProxy: params.noProxy,
-          };
-          await InfraEnvsAPI.update(infraEnv?.id || '', { proxy: proxyValues });
-        }
-
         dispatch(updateCluster(updatedCluster));
         canNextClusterDetails({ cluster: updatedCluster }) && clusterWizardContext.moveNext();
       } catch (e) {
@@ -85,15 +71,7 @@ const ClusterDetails = ({ cluster, infraEnv }: ClusterDetailsProps) => {
         }
       }
     },
-    [
-      clearAlerts,
-      cluster?.tags,
-      isSingleClusterFeatureEnabled,
-      dispatch,
-      clusterWizardContext,
-      infraEnv?.id,
-      addAlert,
-    ],
+    [clearAlerts, cluster?.tags, dispatch, clusterWizardContext, addAlert],
   );
 
   const handleClusterCreate = React.useCallback(
@@ -112,15 +90,6 @@ const ClusterDetails = ({ cluster, infraEnv }: ClusterDetailsProps) => {
           isAssistedMigration,
           isSingleClusterFeatureEnabled,
         );
-
-        if (isSingleClusterFeatureEnabled) {
-          const proxyValues = {
-            httpProxy: params.httpProxy,
-            httpsProxy: params.httpsProxy,
-            noProxy: params.noProxy,
-          };
-          await InfraEnvsAPI.update(infraEnv?.id || '', { proxy: proxyValues });
-        }
 
         void navigate(`../${cluster.id}`, { state: ClusterWizardFlowStateNew });
 
@@ -155,7 +124,6 @@ const ClusterDetails = ({ cluster, infraEnv }: ClusterDetailsProps) => {
       location.search,
       isSingleClusterFeatureEnabled,
       navigate,
-      infraEnv?.id,
       clusterWizardContext,
       addAlert,
       dispatch,
