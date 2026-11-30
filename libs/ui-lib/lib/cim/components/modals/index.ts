@@ -9,3 +9,4 @@ export { default as AddBmcHostYamlModal } from './AddBmcHostYamlModal';
 export { default as EditProxyModal } from './EditProxyModal';
 export * from './CimConfiguration';
 export * from './utils';
+export * from './DiscoveryImageConfigForm';

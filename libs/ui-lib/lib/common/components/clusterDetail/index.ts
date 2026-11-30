@@ -9,3 +9,4 @@ export * from './ClusterProgressItems';
 export * from './OperatorsProgressItem';
 export * from './FinalizingProgress';
 export * from './ProgressBarTexts';
+export * from './PostInstallAlert';
