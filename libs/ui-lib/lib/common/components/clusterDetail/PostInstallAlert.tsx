@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Alert } from '@patternfly/react-core';
-import { ExternalLink, useTranslation } from '../../../../common';
+import { useTranslation } from '../../hooks';
+import { ExternalLink } from '../ui';
 
 type PostInstallAlertProps = {
   link: string;
