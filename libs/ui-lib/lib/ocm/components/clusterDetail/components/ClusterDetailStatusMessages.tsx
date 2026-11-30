@@ -10,11 +10,11 @@ import {
   calculateClusterDateDiff,
   isInOcm,
   useNewFeatureSupportLevel,
+  PostInstallAlert,
 } from '../../../../common';
 import { useDefaultConfiguration } from '../../../contexts';
 import { useFeature } from '../../../hooks/use-feature';
 import { ExternalPlatformLinks } from '../../wizard/wizardFields';
-import { PostInstallAlert } from './PostInstallAlert';
 
 type ClusterDetailStatusMessagesProps = {
   cluster: Cluster;
