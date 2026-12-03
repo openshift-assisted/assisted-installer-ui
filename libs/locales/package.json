@@ -2,7 +2,7 @@
   "author": "Red Hat",
   "description": "Locales for the Assisted Installer UI library",
   "devDependencies": {
-    "i18next-parser": "^9.0.0"
+    "i18next-cli": "^1.96.1"
   },
   "exports": {
     "./en/translation.json": "./lib/en/translation.json",
@@ -51,8 +51,8 @@
     "url": "https://github.com/openshift-assisted/assisted-installer-ui.git"
   },
   "scripts": {
-    "process_new_strings": "scripts/process-new-strings.sh",
-    "validate_translation_files": "scripts/validate-translation-files.sh",
+    "process_new_strings": "i18next-cli extract",
+    "validate_translation_files": "i18next-cli extract --ci --dry-run",
     "check_types": "yarn run -T tsc --noEmit",
     "format": "yarn run -T prettier --cache --check . \"!build\"",
     "fix-code-style": "yarn lint --fix && yarn format --write",

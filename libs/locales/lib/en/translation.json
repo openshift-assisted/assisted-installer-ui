@@ -520,7 +520,7 @@
   "ai:iPXE script file URL": "iPXE script file URL",
   "ai:iSCSI NIC belongs to machine CIDR": "iSCSI NIC belongs to machine CIDR",
   "ai:Isovalent Cilium": "Isovalent Cilium",
-  "ai:It can be fixed in the <1>{pageURL.name}</1> page.": "It can be fixed in the <1>{pageURL.name}</1> page.",
+  "ai:It can be fixed in the <1>{{name}}</1> page.": "It can be fixed in the <1>{{name}}</1> page.",
   "ai:It can be fixed in the <2></2> step.": "It can be fixed in the <2></2> step.",
   "ai:It is not possible to remove a node from a cluster during installation.": "It is not possible to remove a node from a cluster during installation.",
   "ai:It is not possible to remove control plane node from an installed cluster.": "It is not possible to remove control plane node from an installed cluster.",
