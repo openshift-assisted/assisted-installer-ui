@@ -11,6 +11,9 @@
     "./ja/translation.json": "./lib/ja/translation.json",
     "./ko/translation.json": "./lib/ko/translation.json",
     "./zh/translation.json": "./lib/zh/translation.json",
+    "./i18next": {
+      "types": "./src/@types/i18next.d.ts"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -32,12 +35,16 @@
       ],
       "zh/translation.json": [
         "./@types/zh.d.ts"
+      ],
+      "i18next": [
+        "./src/@types/i18next.d.ts"
       ]
     }
   },
   "files": [
     "lib",
     "@types",
+    "src/@types",
     "tsconfig.json"
   ],
   "license": "Apache-2.0",
@@ -51,8 +58,8 @@
     "url": "https://github.com/openshift-assisted/assisted-installer-ui.git"
   },
   "scripts": {
-    "process_new_strings": "i18next-cli extract",
-    "validate_translation_files": "i18next-cli extract --ci --dry-run",
+    "process_new_strings": "i18next-cli extract && i18next-cli types",
+    "validate_translation_files": "i18next-cli extract --ci --dry-run && i18next-cli types --ci",
     "check_types": "yarn run -T tsc --noEmit",
     "format": "yarn run -T prettier --cache --check . \"!build\"",
     "fix-code-style": "yarn lint --fix && yarn format --write",
