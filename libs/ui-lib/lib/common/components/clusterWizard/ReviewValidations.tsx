@@ -105,8 +105,8 @@ const FailingValidation = <S extends string>({
       : undefined;
     fix = pageURL ? (
       <>
-        <Trans t={t}>
-          ai:It can be fixed in the <a href={pageURL.url}>{pageURL.name}</a> page.
+        <Trans t={t} values={{ name: pageURL.name }}>
+          ai:It can be fixed in the <a href={pageURL.url}>{'{{name}}'}</a> page.
         </Trans>
       </>
     ) : (
