@@ -1292,7 +1292,7 @@ __metadata:
     react-i18next: ^11.11.4
     react-monaco-editor: ^0.59.0
     react-redux: ^8.0.5
-    react-router: ^7.18.1
+    react-router: ^7.18.5
     redux: ^4
     uuid: ^14.0
     vite: ^8.0.16
@@ -1329,7 +1329,7 @@ __metadata:
     react: ^18.2.0
     react-dom: ^18.2.0
     react-i18next: ^11.11.4
-    react-router: ^7.18.1
+    react-router: ^7.18.5
     rimraf: ^6.0.0
     ts-patch: ^3.0.2
     typescript: ^5.9.3
@@ -1365,7 +1365,7 @@ __metadata:
     react-i18next: ^11.11.4
     react-monaco-editor: ^0.59.0
     react-redux: ^8.0.5
-    react-router: ^7.18.1
+    react-router: ^7.18.5
     redux: ^4
     uuid: ^14.0
     vite: ^8.0.16
@@ -1530,7 +1530,7 @@ __metadata:
     react-i18next: ">11.7.3"
     react-monaco-editor: ^0.55.0 || ^0.59.0
     react-redux: ^8.0.5
-    react-router: ^7.18.1
+    react-router: ^7.18.5
     redux: ^4.2.1
     uuid: ^8.1
     yup: ^1.4.0
@@ -12897,19 +12897,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router@npm:^7.18.1":
-  version: 7.18.1
-  resolution: "react-router@npm:7.18.1"
+"react-router@npm:^7.18.5":
+  version: 7.18.7
+  resolution: "react-router@npm:7.18.7"
   dependencies:
     cookie: ^1.0.1
     set-cookie-parser: ^2.6.0
   peerDependencies:
+    "@types/react": ">=18"
     react: ">=18"
     react-dom: ">=18"
   peerDependenciesMeta:
+    "@types/react":
+      optional: true
     react-dom:
       optional: true
-  checksum: 797a6f873439d2c2a0887281b408e53ceb57ddf49aacac95a8f0db2d9b4c7d9345cf14d7716b6b91830409ac27af5f8065407ea1cf0371ec0b1041d0aef2d230
+  checksum: 562f37dbb97a604353f3568a6066e05f841fe65cc15269c094d64137e79c9d3d007aa47c815fcf0af33c0d7bc6655c2635513fad96a818d457effe94d8076091
   languageName: node
   linkType: hard
 
