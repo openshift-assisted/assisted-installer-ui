@@ -13,18 +13,9 @@ import {
   getDay2InfraEnvApiPath,
   x86,
 } from './utils';
+import { dummyStaticNetworkConfig } from '../../fixtures/static-ip/static-network-config';
 
 const { day2FlowIds } = fixtures;
-
-const getDay2InfraEnvByCpuArch = (req) => {
-  let infraEnv;
-  if (req.url === getDay2InfraEnvApiPath(arm)) {
-    infraEnv = getDay2InfraEnv(arm);
-  } else {
-    infraEnv = getDay2InfraEnv(x86);
-  }
-  req.reply(infraEnv);
-};
 
 export const addDay2ClusterIntercepts = () => {
   const day1ClusterApiPath = getDay1ClusterApiPath();
@@ -58,6 +49,30 @@ export const addDay2ClusterIntercepts = () => {
   }).as('day2-cluster-details');
 };
 
+const getDay2InfraEnvForRequest = (req) =>
+  req.url === getDay2InfraEnvApiPath(arm) ? getDay2InfraEnv(arm) : getDay2InfraEnv(x86);
+
+const getDay2InfraEnvByCpuArch = (req) => {
+  const infraEnv = getDay2InfraEnvForRequest(req);
+
+  if (hasWizardSignal('DAY2_STATIC_IP_CONFIGURED')) {
+    req.reply({ ...infraEnv, static_network_config: JSON.stringify(dummyStaticNetworkConfig) });
+  } else {
+    req.reply(infraEnv);
+  }
+};
+
+const updateDay2InfraEnvByCpuArch = (req) => {
+  const infraEnv = getDay2InfraEnvForRequest(req);
+  const hasStaticIP = !!req.body?.static_network_config?.length;
+
+  req.reply(
+    hasStaticIP
+      ? { ...infraEnv, static_network_config: JSON.stringify(req.body.static_network_config) }
+      : infraEnv,
+  );
+};
+
 export const addDay2InfraEnvIntercepts = () => {
   // Actions on an individual infraEnv (for Day2 cluster, they are associated to a particular cpu_architecture)
   const day1InfraEnvApiPath = getDay1InfraEnvApiPath();
@@ -65,7 +80,7 @@ export const addDay2InfraEnvIntercepts = () => {
   cy.intercept('GET', day2InfraEnvDetailsUrl, getDay2InfraEnvByCpuArch).as(
     'day2-infra-env-details',
   );
-  cy.intercept('PATCH', day2InfraEnvDetailsUrl, getDay2InfraEnvByCpuArch).as(
+  cy.intercept('PATCH', day2InfraEnvDetailsUrl, updateDay2InfraEnvByCpuArch).as(
     'update-day2-infra-env',
   );
 
