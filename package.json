@@ -60,7 +60,7 @@
     "brace-expansion": "^5.0.12",
     "path-to-regexp": "^8.4.2",
     "ws": "^8.21.3",
-    "qs": "^6.16.0",
+    "qs": "^6.17.1",
     "shell-quote": "^1.10.0",
     "dompurify": "^3.4.16",
     "js-cookie": "^3.0.8",
