@@ -232,13 +232,19 @@ export const OcmClusterDetailsFormFields = ({
 
       {isSingleClusterFeatureEnabled && <ProxyFields />}
 
-      <DiskEncryptionControlGroup
-        values={values}
-        isDisabled={cluster?.pullSecretSet}
-        isSNO={values.controlPlaneCount === 1}
-        isArbiterEncryptionAvailable={isArbiterEncryptionAvailable}
-        docVersion={openshiftVersion}
-      />
+      {/*
+        disk encryption temporarily hidden in below-the-sea
+        https://redhat.atlassian.net/browse/OCPBUGS-157555
+       */}
+      {!isSingleClusterFeatureEnabled && (
+        <DiskEncryptionControlGroup
+          values={values}
+          isDisabled={cluster?.pullSecretSet}
+          isSNO={values.controlPlaneCount === 1}
+          isArbiterEncryptionAvailable={isArbiterEncryptionAvailable}
+          docVersion={openshiftVersion}
+        />
+      )}
     </Form>
   );
 };
