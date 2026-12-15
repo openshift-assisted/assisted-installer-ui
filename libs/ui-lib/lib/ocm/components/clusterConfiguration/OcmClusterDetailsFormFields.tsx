@@ -14,6 +14,7 @@ import {
   getSupportedCpuArchitectures,
   SupportedCpuArchitecture,
   architectureData,
+  ProxyFields,
 } from '../../../common';
 import DiskEncryptionControlGroup from '../../../common/components/clusterConfiguration/DiskEncryptionFields/DiskEncryptionControlGroup';
 import { useTranslation } from '../../../common/hooks/use-translation-wrapper';
@@ -146,6 +147,7 @@ export const OcmClusterDetailsFormFields = ({
     values.controlPlaneCount,
     setFieldValue,
   ]);
+
   return (
     <Form id="wizard-cluster-details__form">
       <OcmRichInputField
@@ -225,6 +227,8 @@ export const OcmClusterDetailsFormFields = ({
           isDisabled={platform === 'external'}
         />
       )}
+
+      {isSingleClusterFeatureEnabled && <ProxyFields />}
 
       <DiskEncryptionControlGroup
         values={values}
