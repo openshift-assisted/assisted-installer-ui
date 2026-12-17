@@ -65,7 +65,8 @@
     "webpack-dev-server": "^5.2.5",
     "minimatch": "^10.2.6",
     "brace-expansion": "^5.0.9",
-    "tmp": "^0.2.6"
+    "tmp": "^0.2.6",
+    "@remix-run/router@1.23.2": "patch:@remix-run/router@npm%3A1.23.2#./.yarn/patches/@remix-run-router-npm-1.23.2-2a27837809.patch"
   },
   "workspaces": [
     "apps/*",
